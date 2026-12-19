@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>interrupts</title>
+</head>
+<body>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            font-family: 'Courier New', monospace;
+            margin: 20px;
+        }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Courier New', monospace;
+    background: #111827;
+    color: #e2e8f0;
+  }
+  th, td {
+    border: 1px solid #374151;
+    padding: 10px 14px;
+    text-align: left;
+  }
+  th {
+    background: #1f2937;
+    color: #00ff88;
+  }
+  tr:hover {
+    background: #1e293b;
+  }
+</style>
+
+<table>
+  <tr>
+    <th>interrupt code</th>
+    <th>usage</th>
+    <th>info</th>
+    <th>other</th>
+  </tr>
+  <tr>
+    <td>0x30</td>
+    <td>int 0x30</td>
+    <td>Yield</td>
+    <td>Yield syscall passes control to the kernel then eventually back to the user process</td>
+  </tr>
+  <tr>
+    <td><a href ="#0x31">0x31</a></td>
+    <td>[set eax to command] [set ebx ecx to parameters] int 0x31</td>
+    <td>System Calls</td>
+    <td>does the needed command </td>
+  </tr>
+  <tr>
+    <td>0x80</td>
+    <td>0x80 [set stack to wanted stuff for driver]</td>
+    <td>Driver Interrupt</td>
+    <td>Switches to the wanted driver with its stack then it executes and saves the drivers stack to the user processes stack</td>
+  </tr>
+</table>
+
+</body>
+</html>
